@@ -1,0 +1,26 @@
+[package]
+name = "rusty-memtest"
+version = "0.1.0"
+edition = "2021"
+description = "The direct descendant of the classic 32-bit Windows memory tester, rebuilt in 64-bit Rust"
+authors = ["Alper Alkan"]
+license = "MIT"
+repository = "https://github.com/alfagun74/rusty-memtest"
+readme = "README.md"
+keywords = ["memory-test", "ram", "diagnostics", "windows"]
+publish = false
+
+[lib]
+name = "rusty_memtest"
+path = "src/lib.rs"
+
+[[bin]]
+name = "RustyMemtest"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
